@@ -18,29 +18,35 @@ public class Champion {
 		return name;
 	}
 
+	public void setName(String name) {
+		this.name = name;
+	}
 
 	public int getLife() {
 		return life;
 	}
 
-
 	public int getAttack() {
 		return attack;
 	}
-
 
 	public int getArmor() {
 		return armor;
 	}
 
-
 	public void takeDamage(Champion other) {
-		int damage = (armor > other.attack) ? 1 : other.attack - armor;
-		life = life - damage < 0 ? 0 : life - damage;
+		int damage = Math.max(1, other.getAttack() - armor);
+		life = Math.max(0, life - damage);
 	}
 
 	public String status() {
-		return life == 0 ? name + ": " + life + " de vida (morreu)" : name + ": " + life + " de vida";
+		String text = name + ": " + life + " de vida";
+
+		if (life == 0) {
+			text += " (morreu)";
+		}
+
+		return text;
 	}
 
 }
